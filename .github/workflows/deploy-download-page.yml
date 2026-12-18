@@ -1,0 +1,25 @@
+name: Deploy download page
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage download page
+        run: |
+          mkdir -p pages-deploy
+          cp download.html pages-deploy/download.html
+      # keep_files preserves the web build (dist/) and downloads/ (QR codes) pushed by transport-manager's CI
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: pages-deploy
+          publish_branch: gh-pages
+          keep_files: true
